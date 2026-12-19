@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workout.schema.json",
+  "title": "WorkoutSession",
+  "description": "Одна выполненная тренировка (одна дата = один файл)",
+  "type": "object",
+  "required": ["id", "number", "date", "sections"],
+  "properties": {
+    "id": {"type": "string", "description": "YYYY-MM-DD-NNN"},
+    "number": {"type": "integer", "description": "Порядковый номер с 166"},
+    "date": {"type": "string", "format": "date"},
+    "body_weight_kg": {"type": ["number", "null"]},
+    "title": {"type": "string", "default": "Тренировка - Общая"},
+    "program_ref": {
+      "type": ["string", "null"],
+      "description": "Ссылка на программу (data/programs/…) или legacy-лист, напр. Тренировка_165"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["strength", "endurance", "mixed", "cardio_only"]
+    },
+    "photos": {
+      "type": "object",
+      "properties": {
+        "warmup_cardio": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Фото разминки: ФотоРезультаты/YYYY_MM_DD_10m24s.jpg, …_165.4.jpg"
+        },
+        "watch": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Фото часов: ФотоРезультаты/YYYY_MM_DD_2h02m21s_919.jpg"
+        },
+        "other": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Фото снарядов/упражнений: ФотоУпражнения/YYYY_MM_DD_жим_платформы_390.jpg"
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "description": "Время сессии; часто из фото часов в ФотоРезультаты/",
+      "properties": {
+        "start": {"type": ["string", "null"]},
+        "end": {"type": ["string", "null"]},
+        "duration_min": {"type": ["number", "null"]},
+        "note": {"type": "string"}
+      }
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "razminka": {"$ref": "#/$defs/cardioBlock"},
+        "aktivaciya": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/simpleExercise"}
+        },
+        "osnovnaya": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/block"}
+        },
+        "zaminka": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/simpleExercise"}
+        },
+        "zaminka_cardio": {"$ref": "#/$defs/cardioBlock"}
+      }
+    },
+    "endurance": {
+      "type": "object",
+      "description": "Для тренировок на выносливость: повторяющиеся серии за время",
+      "properties": {
+        "duration_min": {"type": "number"},
+        "rounds": {"type": "integer"},
+        "series": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/simpleExercise"}
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "duration_min": {"type": ["number", "null"]},
+        "calories_est": {"type": ["number", "null"]},
+        "total_tonnage_kg": {"type": ["number", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "source_prompt": {"type": "string"},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"}
+  },
+  "$defs": {
+    "cardioBlock": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string"},
+        "duration_sec": {"type": ["number", "null"]},
+        "duration_text": {"type": "string"},
+        "calories": {"type": ["number", "null"]},
+        "level": {"type": ["number", "string", "null"]},
+        "rpm": {"type": ["number", "null"]},
+        "distance": {"type": ["number", "null"]},
+        "speed": {"type": ["number", "null"]},
+        "incline": {"type": ["string", "null"]},
+        "notes": {"type": "string"},
+        "calories_per_10min": {
+          "type": ["number", "null"],
+          "description": "calories / duration_min * 10 — нормализация"
+        }
+      }
+    },
+    "simpleExercise": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "variant": {"type": "string"},
+        "accessory": {"type": "string"},
+        "weight_kg": {"type": ["number", "null"]},
+        "reps": {"type": ["number", "string", "null"]},
+        "duration_sec": {"type": ["number", "null"]},
+        "muscle_group": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "workSet": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["разм", "подгот", "рабочие", "other"],
+          "default": "рабочие"
+        },
+        "weight_kg": {"type": ["number", "null"]},
+        "reps": {"type": ["number", "string", "null"]},
+        "reps_per_arm": {
+          "type": ["number", "null"],
+          "description": "Для load_mode=alternating: повторы на одну руку"
+        },
+        "load_mode": {
+          "type": "string",
+          "enum": ["single", "alternating", "simultaneous"],
+          "description": "single: w×r; alternating: w×reps_per_arm×2; simultaneous: w×2×r"
+        },
+        "hands": {"type": ["integer", "null"], "description": "2 = как simultaneous"},
+        "rpe": {"type": ["number", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "exerciseInBlock": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "variant": {"type": "string"},
+        "accessory": {"type": "string"},
+        "muscle_group": {"type": "string"},
+        "sets": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/workSet"}
+        },
+        "replaced_with": {
+          "type": "string",
+          "description": "Если упражнение заменено из-за занятости снаряда"
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["set_type", "exercises"],
+      "properties": {
+        "set_type": {
+          "type": "string",
+          "enum": ["single", "superset", "triset", "tetraset", "circuit"]
+        },
+        "exercises": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/exerciseInBlock"}
+        },
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

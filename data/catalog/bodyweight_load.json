@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "description": "Доля веса тела (fraction), используемая как сопротивление в упражнении. effective_load = fraction × body_weight_kg + external_weight_kg. Источники: Cooper Institute / biomechanics push-up studies (~64–75%), Hevy/tracking apps (pull-up/dip = 100%), ExRx segment weights для пресса.",
+  "notes": [
+    "Отжимания: в среднем ~64% BW (up ~69%, down ~75% — берём типичное среднее ~64%).",
+    "Подтягивания / брусья: 100% BW + внешний вес при утяжелении.",
+    "Скручивания: малая доля (голова+верх торса); наклонная скамья чуть выше.",
+    "Подъём ног в висе/капитанском стуле: примерно масса ног (~0.30–0.40).",
+    "Планка / изометрия: в тоннаж не входит (нет перемещаемой нагрузки)."
+  ],
+  "default_fraction": null,
+  "exercises": [
+    {
+      "match": ["отжимания от пола", "отжимания"],
+      "exclude": ["брусьях", "бицепс", "трицепс"],
+      "fraction": 0.64,
+      "source": "Cooper Institute ~64–75% full push-up; commonly 0.64"
+    },
+    {
+      "match": ["отжимания на брусьях", "брусья"],
+      "fraction": 1.0,
+      "source": "full bodyweight dips"
+    },
+    {
+      "match": ["подтягивания на перекладине", "подтягивания"],
+      "exclude": ["низкой"],
+      "fraction": 1.0,
+      "source": "full BW pull-up/chin-up"
+    },
+    {
+      "match": ["подтягивания на низкой", "австралийские"],
+      "fraction": 0.5,
+      "source": "inverted row estimate ~50%"
+    },
+    {
+      "match": ["скручивания"],
+      "variant_match": ["наклонной", "наклонн"],
+      "fraction": 0.2,
+      "source": "incline sit-up / crunch ~ higher than floor crunch"
+    },
+    {
+      "match": ["скручивания"],
+      "fraction": 0.15,
+      "source": "crunch: partial trunk+head ~15% BW"
+    },
+    {
+      "match": ["подъем ног", "подъём ног", "подъем прямых ног", "подъём прямых ног", "угол"],
+      "fraction": 0.35,
+      "source": "legs ~1/3 BW hanging/captain chair leg raise"
+    },
+    {
+      "match": ["бёрпи", "берпи"],
+      "fraction": 0.8,
+      "source": "composite squat+push-up estimate"
+    },
+    {
+      "match": ["гиперэкстензия"],
+      "exclude": ["обратная"],
+      "fraction": 0.45,
+      "source": "torso hinge estimate; +external if weighted"
+    },
+    {
+      "match": ["обратная гиперэкстензия"],
+      "fraction": 0.3,
+      "source": "legs/hips reverse hyper estimate"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "YYYY-MM-DD-001",
+  "number": 166,
+  "date": "YYYY-MM-DD",
+  "body_weight_kg": null,
+  "title": "Тренировка - Общая",
+  "program_ref": null,
+  "type": "strength",
+  "photos": {
+    "warmup_cardio": ["ФотоРезультаты/YYYY_MM_DD_10m24s.jpg", "ФотоРезультаты/YYYY_MM_DD_165.4.jpg"],
+    "watch": ["ФотоРезультаты/YYYY_MM_DD_2h02m21s_919.jpg"],
+    "other": []
+  },
+  "sections": {
+    "razminka": {
+      "type": "Эллипсоид",
+      "duration_sec": 630,
+      "duration_text": "10 мин 30 сек",
+      "calories": 164.4,
+      "level": 12,
+      "rpm": null,
+      "calories_per_10min": 156.57
+    },
+    "aktivaciya": [
+      {
+        "name": "Буква Y - поднятие рук",
+        "accessory": "резинка фиолетовая",
+        "reps": 20
+      },
+      {
+        "name": "Разрывы",
+        "variant": "обратный хват",
+        "accessory": "резинка фиолетовая",
+        "reps": 20
+      },
+      {
+        "name": "Обратная гиперэкстензия",
+        "accessory": "резинка фиолетовая",
+        "reps": 100
+      }
+    ],
+    "osnovnaya": [
+      {
+        "set_type": "superset",
+        "exercises": [
+          {
+            "name": "Жим гантелей",
+            "variant": "на горизонтальной скамье",
+            "accessory": "гантели",
+            "muscle_group": "Грудь",
+            "sets": [
+              {"role": "разм", "weight_kg": 30, "reps": 10},
+              {"role": "подгот", "weight_kg": 32.5, "reps": 10},
+              {"role": "рабочие", "weight_kg": 35, "reps": 10},
+              {"role": "рабочие", "weight_kg": 35, "reps": 10}
+            ]
+          },
+          {
+            "name": "Становая тяга",
+            "variant": "штанга",
+            "accessory": "штанга",
+            "muscle_group": "Спина",
+            "sets": [
+              {"role": "разм", "weight_kg": 60, "reps": 10},
+              {"role": "подгот", "weight_kg": 100, "reps": 6},
+              {"role": "рабочие", "weight_kg": 120, "reps": 5},
+              {"role": "рабочие", "weight_kg": 130, "reps": 4}
+            ]
+          }
+        ]
+      },
+      {
+        "set_type": "single",
+        "exercises": [
+          {
+            "name": "Подъем прямых ног",
+            "variant": "в висе на перекладине",
+            "muscle_group": "Пресс/поясница",
+            "sets": [
+              {"role": "рабочие", "weight_kg": null, "reps": 8},
+              {"role": "рабочие", "weight_kg": null, "reps": 8},
+              {"role": "рабочие", "weight_kg": null, "reps": 8}
+            ]
+          }
+        ]
+      }
+    ],
+    "zaminka": [
+      {"name": "Буква Y, спина", "reps": null},
+      {"name": "Отжимания, бицепс, трицепс", "reps": null}
+    ],
+    "zaminka_cardio": {
+      "type": "Эллипсоид",
+      "duration_sec": 360,
+      "duration_text": "6 мин",
+      "calories": 106,
+      "calories_per_10min": 176.67
+    }
+  },
+  "summary": {
+    "duration_min": 113,
+    "calories_est": 913,
+    "total_tonnage_kg": null,
+    "notes": ""
+  },
+  "source_prompt": "Пример формата. Не считать реальной тренировкой.",
+  "created_at": "2026-07-20T00:00:00Z",
+  "updated_at": "2026-07-20T00:00:00Z"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "trenirowski-tracker",
+  "version": "1.0.0",
+  "description": "Учёт тренировок: JSON-источник + экспорт в Excel и статистика",
+  "private": true,
+  "scripts": {
+    "export": "node scripts/export-excel.js",
+    "stats": "node scripts/stats.js",
+    "cardio": "node scripts/cardio-stats.js",
+    "dashboard": "node scripts/dashboard.js",
+    "validate": "node scripts/validate.js",
+    "rename-photos": "node scripts/rename-photos.js --apply",
+    "publish": "node scripts/publish-github.js",
+    "all": "node scripts/export-excel.js && node scripts/stats.js && node scripts/cardio-stats.js && node scripts/dashboard.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

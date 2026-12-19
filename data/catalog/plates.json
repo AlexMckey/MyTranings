@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": "пользователь, 2026-09-06",
+  "description": "Цвета олимпийских блинов в зале. Жимы платформы грузятся симметрично (левая сторона = правая).",
+  "plates_kg": {
+    "красный": 25,
+    "синий": 20,
+    "жёлтый": 15,
+    "зелёный": 10,
+    "серый": 5
+  },
+  "leg_press": {
+    "load": "symmetric",
+    "count_sled": false,
+    "sled_weight_kg": null,
+    "sled_typical_kg": {
+      "min": 45,
+      "max": 77,
+      "common": [
+        {"brand": "Life Fitness", "kg": 47},
+        {"brand": "Hammer Strength 45°", "kg": 54},
+        {"brand": "Cybex", "kg": 57},
+        {"brand": "Precor", "kg": 62},
+        {"brand": "Matrix", "kg": 76}
+      ],
+      "note": "Пустая каретка 45° жима обычно 45–77 кг. Модель зала не установлена."
+    }
+  }
+}
