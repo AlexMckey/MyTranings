@@ -1,5 +1,6 @@
 node_modules/
 _export/
+data/_incoming*.json
 *.log
 .DS_Store
 Thumbs.db
